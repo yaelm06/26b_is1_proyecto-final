@@ -52,8 +52,8 @@ start
 :Identificar el programa educativo\ny plan de estudios del alumno;
 if (¿Existe un plan de estudios asociado?) then (sí)
   :Consultar las asignaturas\npertenecientes al plan;
-  :Consultar periodo escolar,\nnúcleo, carácter y seriación;
-  :Organizar las asignaturas\npor periodo escolar;
+  :Consultar periodo curricular,\nnúcleo, carácter y seriación;
+  :Organizar las asignaturas\npor periodo curricular;
   :Relacionar asignaturas\nantecedentes y consecuentes;
   :Construir la representación\ndel mapa curricular;
   :Mostrar mapa curricular\nal alumno;

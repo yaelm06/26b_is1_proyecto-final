@@ -37,22 +37,22 @@ skinparam classBorderColor #2F5D8A
 skinparam noteBackgroundColor #FFF7E6
 skinparam noteBorderColor #B7791F
 
-|Coordinador de la carrera|
+|Coordinador académico|
 start
 :Acceder al menú principal;
 |Sistema (Menú)|
 :Mostrar módulos disponibles;
-|Coordinador de la carrera|
+|Coordinador académico|
 :Seleccionar "Asignaturas/Materias";
 |Sistema (Asignaturas/Materias)|
 :Mostrar "Panel de Asignaturas/Materias";
-|Coordinador de la carrera|
+|Coordinador académico|
 :Seleccionar "Datos académicos";
 :Seleccionar una asignatura;
 |Sistema (Asignaturas/Materias)|
 :Mostrar datos académicos actuales;
-|Coordinador de la carrera|
-:Capturar horas teóricas y prácticas,\ncréditos, carácter, tipo, área,\nnúcleo y periodo escolar;
+|Coordinador académico|
+:Capturar horas teóricas y prácticas,\ncréditos, carácter, tipo, área,\nnúcleo y periodo curricular;
 :Solicitar guardar cambios;
 |Sistema (Asignaturas/Materias)|
 :Validar campos y valores;

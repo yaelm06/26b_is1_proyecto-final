@@ -37,20 +37,20 @@ skinparam classBorderColor #2F5D8A
 skinparam noteBackgroundColor #FFF7E6
 skinparam noteBorderColor #B7791F
 
-|Coordinador de la carrera|
+|Coordinador académico|
 start
 :Acceder al menú principal;
 |Sistema (Menú)|
 :Mostrar módulos disponibles;
-|Coordinador de la carrera|
+|Coordinador académico|
 :Seleccionar "Asignaturas/Materias";
 |Sistema (Asignaturas/Materias)|
 :Mostrar "Panel de Asignaturas/Materias";
-|Coordinador de la carrera|
+|Coordinador académico|
 :Seleccionar "Registrar asignatura";
 |Sistema (Asignaturas/Materias)|
 :Mostrar formulario de registro;
-|Coordinador de la carrera|
+|Coordinador académico|
 :Capturar datos de identificación\nde la nueva asignatura;
 :Confirmar registro;
 |Sistema (Asignaturas/Materias)|

@@ -50,7 +50,7 @@ start
 :Seleccionar "Buscar asignaturas";
 :Ingresar texto de búsqueda\ny/o seleccionar filtros;
 |Sistema (Asignaturas/Materias)|
-:Considerar clave, nombre,\nperiodo escolar, área, núcleo o carácter;
+:Considerar clave, nombre,\nperiodo curricular, área, núcleo o carácter;
 :Consultar el catálogo\nde asignaturas;
 :Aplicar los criterios\nseleccionados;
 if (¿Existen resultados?) then (sí)

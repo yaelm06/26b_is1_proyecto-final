@@ -7,7 +7,7 @@ skinparam sequenceLifeLineBorderColor #2F5D8A
 skinparam sequenceArrowColor #2F5D8A
 skinparam roundcorner 12
 title UC11 · Definir seriación
-actor "Coordinador de la carrera" as Coord
+actor "Coordinador académico" as Coord
 boundary "Interfaz de gestión académica" as UI
 control "Controlador de asignaturas" as C
 entity "Gestor de seriación" as S

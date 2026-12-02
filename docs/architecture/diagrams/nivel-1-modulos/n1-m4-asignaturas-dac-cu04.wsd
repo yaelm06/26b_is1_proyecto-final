@@ -37,16 +37,16 @@ skinparam classBorderColor #2F5D8A
 skinparam noteBackgroundColor #FFF7E6
 skinparam noteBorderColor #B7791F
 
-|Alumno / Docente|
+|Alumno / Profesor|
 start
 :Acceder al menú principal;
 |Sistema (Menú)|
 :Mostrar módulos disponibles;
-|Alumno / Docente|
+|Alumno / Profesor|
 :Seleccionar "Asignaturas/Materias";
 |Sistema (Asignaturas/Materias)|
 :Mostrar "Panel de Asignaturas/Materias";
-|Alumno / Docente|
+|Alumno / Profesor|
 :Seleccionar "Información de asignatura";
 :Seleccionar una asignatura;
 |Sistema (Asignaturas/Materias)|
@@ -55,7 +55,7 @@ if (¿La asignatura existe?) then (sí)
   :Obtener clave y nombre;
   :Obtener horas teóricas,\nhoras prácticas y total de horas;
   :Obtener créditos,\ncarácter y tipo;
-  :Obtener periodo escolar,\nárea curricular y núcleo;
+  :Obtener periodo curricular,\nárea curricular y núcleo;
   :Obtener seriación,\nformación común y espacios académicos;
   :Obtener estado\nde la asignatura;
   :Mostrar la información\nacadémica completa;

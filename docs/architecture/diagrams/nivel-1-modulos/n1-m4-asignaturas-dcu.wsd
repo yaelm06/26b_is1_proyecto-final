@@ -3,12 +3,19 @@
 title Módulo 4. Asignaturas/Materias
 
 left to right direction
+skinparam defaultFontName Arial
+skinparam backgroundColor white
+skinparam usecaseBackgroundColor #EAF2FB
+skinparam usecaseBorderColor #2F5D8A
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #2F5D8A
+skinparam ArrowColor #2F5D8A
 skinparam shadowing false
 skinparam roundcorner 15
 
 actor "Alumno" as Alumno
-actor "Docente" as Docente
-actor "Coordinador de\nla carrera" as Coordinador
+actor "Profesor" as Profesor
+actor "Coordinador académico" as Coordinador
 
 rectangle "Módulo 4. Asignaturas/Materias" {
 
@@ -42,8 +49,8 @@ Alumno --> UC4
 Alumno --> UC5
 Alumno --> UC6
 
-Docente --> UC4
-Docente --> UC6
+Profesor --> UC4
+Profesor --> UC6
 
 Coordinador --> UC7
 Coordinador --> UC8
@@ -53,10 +60,5 @@ Coordinador --> UC11
 Coordinador --> UC12
 Coordinador --> UC13
 
-note right of UC6
-  Propuesta de mejora:
-  permitir consultar directamente
-  el temario o programa de la asignatura.
-end note
 
 @enduml

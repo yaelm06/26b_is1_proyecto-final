@@ -3,13 +3,18 @@
 title Nivel 1 - Módulo Asignaturas/Materias
 
 left to right direction
+skinparam defaultFontName Arial
+skinparam backgroundColor white
+skinparam rectangleBackgroundColor #EAF2FB
+skinparam rectangleBorderColor #2F5D8A
+skinparam ArrowColor #2F5D8A
 skinparam shadowing false
 skinparam roundcorner 15
 skinparam defaultTextAlignment center
 skinparam componentStyle rectangle
 
 actor "Alumno" as Alumno
-actor "Docente" as Docente
+actor "Profesor" as Profesor
 actor "Coordinador de\nla carrera" as Coordinador
 
 component "Módulo\nAlumnos" as MAlumnos #F2F4F4
@@ -36,7 +41,7 @@ frame "Sistema de Gestión Académica\nMódulo Asignaturas/Materias" {
 Alumno --> Frontend : consultar avance,\nmapa curricular y asignaturas
 Alumno --> Frontend : buscar asignaturas y\nconsultar temarios
 
-Docente --> Frontend : consultar temarios e\ninformación académica
+Profesor --> Frontend : consultar temarios e\ninformación académica
 
 Coordinador --> Frontend : administrar asignaturas,\nseriación y plan de estudios
 

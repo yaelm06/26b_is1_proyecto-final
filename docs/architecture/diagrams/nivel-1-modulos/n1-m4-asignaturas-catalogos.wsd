@@ -29,7 +29,12 @@ enum CaracterAsignatura {
  Obligatoria
  Optativa
 }
-enum EstadoAsignatura {
+enum EstadoPlan {
+ Borrador
+ Vigente
+ Cerrado
+}
+ enum EstadoAsignatura {
  Activa
  Inactiva
 }
@@ -44,6 +49,7 @@ AsignaturaPlan "0..*" --> "1" TipoUnidadAprendizaje
 AsignaturaPlan "0..*" --> "1" NucleoFormacion
 AsignaturaPlan "0..*" --> "1" PeriodoCurricular
 AsignaturaPlan ..> CaracterAsignatura
+PlanEstudios ..> EstadoPlan
 Asignatura ..> EstadoAsignatura
 Temario ..> TipoRecursoTemario
 note right of AreaCurricular
