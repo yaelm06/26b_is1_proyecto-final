@@ -1,0 +1,16 @@
+@startuml
+title M4 · Estados persistentes de una asignatura
+skinparam defaultFontName Arial
+skinparam backgroundColor white
+skinparam stateBackgroundColor #EAF2FB
+skinparam stateBorderColor #2F5D8A
+skinparam ArrowColor #2F5D8A
+skinparam roundcorner 12
+[*] --> Activa : registrar [clave única y datos válidos]
+Activa --> Inactiva : desactivar [sin baja física] / conservar historial
+Inactiva --> Activa : reactivar [plan y permisos válidos]
+note right of Inactiva
+Las referencias históricas permanecen.
+Consultar y editar no cambian el estado.
+end note
+@enduml
