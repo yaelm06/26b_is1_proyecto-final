@@ -621,6 +621,21 @@ Un **catálogo administrable** contiene registros cuya vigencia depende de fuent
 
 El estado de una materia **respecto al alumno** se obtiene de Inscripciones y Calificaciones: no inscrita, inscrita, acreditada o no acreditada son categorías de trayectoria para acordar con esos equipos, no estados persistentes de `Asignatura`. La formación común se deriva de la presencia de una misma `Asignatura` en varios planes. La seriación es una relación dirigida; programa educativo y espacio académico son entidades, no valores de texto.
 
+**Periodos y unidades publicadas para ICO-F19.** La página institucional de periodos enumera nueve periodos y 64 títulos. Estos títulos sirven para cotejar la carga inicial; la página no publica en la misma tabla clave, créditos, área, tipo ni carácter, por lo que no completan por sí solos esos catálogos.
+
+| Periodo curricular publicado | Unidades de aprendizaje listadas por la Facultad |
+|---|---|
+| 1 | Física; Álgebra superior; Programación I; Geometría analítica; Cálculo I; El ingeniero y su entorno socioeconómico. |
+| 2 | Epistemología; Ecuaciones diferenciales; Álgebra lineal; Programación II; Química; Cálculo II; Inglés 5. |
+| 3 | Comunicación y relaciones humanas; Probabilidad y estadística; Matemáticas discretas; Paradigmas de programación I; Bases de datos I; Cálculo III; Inglés 6. |
+| 4 | Arquitectura de computadoras; Métodos estadísticos; Métodos numéricos; Paradigmas de programación II; Bases de datos II; Electromagnetismo; Inglés 7. |
+| 5 | Circuitos eléctricos y electrónicos; Transmision de datos; Investigación de operaciones; Ingeniería de software I; Ensambladores; Inteligencia artificial; Inglés 8. |
+| 6 | Sistemas analógicos; Protocolos de comunicación de datos; Administración de recursos informáticos; Ingeniería de software II; Compiladores; Procesamiento de imágenes digitales. |
+| 7 | Sistemas digitales; Arquitectura de redes; Administración de proyectos informáticos; Ciencia de los datos; Sistemas operativos; Robótica; Graficación computacional. |
+| 8 | Análisis y diseño de redes; Sistemas embebidos; Seguridad de la información; Gestión de proyectos de investigación; Tecnologías computacionales I; Reconocimiento de patrones; Ética profesional y sustentabilidad; Visión artificial. |
+| 9 | Proyecto integralde comunicación de datos; Proyecto integral de ingeniería de software; Tecnologías computacionales II; Gestión de redes; Computing in industry; Interacción hombre-máquina; Tecnologías emergentes; Tópicos de tecnologías de datos; Sistemas interactivos. |
+
+Los códigos internos de `PeriodoCurricular` serían los ordinales 1–9 para esta fuente, activos solo después de confirmar la versión de plan y la posible presencia de un décimo periodo. No se infiere de esta lista que todas las materias sean obligatorias o que el catálogo institucional de unidades esté completo.
 **Fuente e imagen del modelo de catálogos:** [PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-catalogos.wsd) · [PNG](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-catalogos.png)
 
 ![Catálogos de M4](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-catalogos.png)
