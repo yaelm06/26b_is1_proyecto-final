@@ -35,11 +35,21 @@ class "Profesor" as Profesor {
 }
 }
 package "Organización académica" {
-class "Materia" as Materia {
+class "Asignatura (Materia)" as Materia {
 - clave: String
 - nombre: String
 
 }
+class "Plan de estudios" as PlanEstudios {
+- idPlan: int
+- clave: String
+}
+class "Asignatura en plan" as AsignaturaPlan {
+- idAsignaturaPlan: int
+- periodoCurricular: int
+}
+PlanEstudios "1" *-- "*" AsignaturaPlan
+Materia "1" -- "*" AsignaturaPlan
 class "Grupo" as Grupo {
 - idGrupo: int
 

@@ -11,15 +11,31 @@ actor Alumno
 boundary "Interfaz de trayectoria" as UI
 control "Controlador curricular" as C
 entity "Servicio curricular" as S
-database "Base de datos" as BD
+database "Repositorio académico M4" as BD
+participant "Alumnos" as ALU
+participant "Inscripciones" as INS
+participant "Calificaciones" as CAL
 
 Alumno -> UI: Abrir avance curricular
-UI -> C: Solicitar avance del alumno
+UI -> C: Consultar avance(idAlumno autenticado)
 C -> S: Calcular avance(idAlumno)
-S -> BD: Consultar asignaturas del plan y aprobadas
-BD --> S: Datos académicos
-S -> S: Calcular créditos y asignaturas completadas
-S --> C: Avance curricular
-C --> UI: Mostrar avance
-UI --> Alumno: Visualizar porcentaje y materias
+S -> ALU: Obtener plan vigente(idAlumno)
+ALU --> S: idPlan o sin plan
+alt plan disponible
+  S -> BD: Obtener asignaturas y créditos del plan
+  BD --> S: AsignaturasPlan
+  S -> INS: Obtener inscripciones vigentes(idAlumno)
+  INS --> S: Inscripciones
+  S -> CAL: Obtener acreditaciones oficiales(idAlumno)
+  CAL --> S: Acreditaciones
+  loop por asignatura del plan
+    S -> S: Conciliar acreditación, inscripción y créditos
+  end
+  S --> C: Avance calculado
+  C --> UI: Mostrar avance y fecha de datos
+else falta plan o resultados oficiales
+  S --> C: Error de datos incompletos
+  C --> UI: Informar indisponibilidad
+end
+UI --> Alumno: Visualizar resultado
 @enduml

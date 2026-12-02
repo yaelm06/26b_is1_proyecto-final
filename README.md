@@ -114,7 +114,7 @@ El sistema debe ofrecer las siguientes funciones dentro del alcance definido. El
 | RF-02 | Al personal autorizado, registrar alumnos con matrícula única, consultar y actualizar expedientes y gestionar cambios de estatus. Al alumno, consultar su expediente e historial académico y actualizar los datos de contacto y domicilio permitidos. | [Alumnos](./docs/modulos/m1_alumnos.md) |
 | RF-03 | Al administrador escolar, registrar, consultar, actualizar y dar de baja profesores. Al profesor, consultar su perfil y actualizar los campos autorizados. | [Profesores](./docs/modulos/m3_profesores.md) |
 | RF-04 | A Control Escolar, configurar los periodos escolares y sus ventanas operativas. Al alumno y al profesor, consultar las fechas de inscripción y captura que les correspondan. | [Periodos escolares](./modulos/m10_periodo.md) |
-| RF-05 | A Coordinación académica, administrar asignaturas, seriaciones y planes de estudio. Al alumno y al profesor, consultar la información curricular que les corresponda. | [Asignaturas y materias](./modulos/m4_asignaturas.md) |
+| RF-05 | A Coordinación académica, administrar asignaturas, seriaciones y planes de estudio. Al alumno y al profesor, consultar la información curricular que les corresponda. | [Asignaturas y materias](./docs/modulos/m4_asignaturas.md) |
 | RF-06 | Al alumno, consultar la oferta, seleccionar materias, confirmar su inscripción y consultar el horario resultante. La confirmación debe comprobar la ventana vigente y el cupo disponible. | [Inscripciones](./modulos/modulo-inscripciones.md) |
 | RF-07 | Al responsable autorizado, gestionar los cupos y los ajustes de inscripción. | [Inscripciones](./modulos/modulo-inscripciones.md) |
 | RF-08 | Al alumno y al profesor, consultar horarios y disponibilidad de aulas. Al profesor, solicitar espacios académicos. Al responsable autorizado, asignarlos previa validación de disponibilidad y aforo. | [Aulas y grupos](./modulos/m8_Aulas.md) |
@@ -183,7 +183,7 @@ El modelo identifica los componentes lógicos y las principales dependencias ent
 - [Inscripciones](./modulos/modulo-inscripciones.md)
 - [Periodos escolares](./modulos/m10_periodo.md)
 - [Profesores](./docs/modulos/m3_profesores.md)
-- [Asignaturas y materias](./modulos/m4_asignaturas.md)
+- [Asignaturas y materias](./docs/modulos/m4_asignaturas.md)
 - [Calendario de exámenes](./modulos/m5_calendarioExs.md)
 - [Aulas y grupos](./modulos/m8_Aulas.md)
 - [Registro de calificaciones](./modulos/m8_calificaciones.md)
@@ -200,7 +200,7 @@ Inicio de sesión identifica al usuario y gestiona su sesión. Los permisos de o
 | [Inscripciones](./modulos/modulo-inscripciones.md) | Alumno, Administrador / Coordinador | El alumno consulta la oferta, selecciona materias y confirma la inscripción. El responsable administra ventanas, cupos y ajustes. |
 | [Periodos escolares](./modulos/m10_periodo.md) | Control Escolar, Profesor, Alumno | Control Escolar administra periodos y ventanas. El profesor consulta fechas de captura. El alumno consulta plazos de inscripción. |
 | [Profesores](./docs/modulos/m3_profesores.md) | Administrador escolar, Profesor | El administrador gestiona el padrón docente. Cada profesor consulta su perfil y solo puede actualizar los campos autorizados del perfil asociado a su sesión. |
-| [Asignaturas y materias](./modulos/m4_asignaturas.md) | Alumno, Profesor, Coordinación académica | El alumno consulta el plan y su avance. El profesor consulta información y temarios. Coordinación gestiona asignaturas, seriación y planes de estudio. |
+| [Asignaturas y materias](./docs/modulos/m4_asignaturas.md) | Alumno, Profesor, Coordinación académica | El alumno consulta el plan y su avance. El profesor consulta información y temarios. Coordinación gestiona asignaturas, seriación y planes de estudio. |
 | [Calendario de exámenes](./modulos/m5_calendarioExs.md) | Administrador / Coordinador, Alumno, Profesor aplicador | El responsable programa y publica. El alumno consulta su calendario. El profesor aplicador consulta su calendario de aplicación y la lista de asistencia. |
 | [Aulas y grupos](./modulos/m8_Aulas.md) | Alumno, Profesor, Administrador / Coordinador | Alumno y profesor consultan disponibilidad y horarios. El profesor solicita espacio. El responsable administra y asigna los espacios. |
 | [Registro de calificaciones](./modulos/m8_calificaciones.md) | Profesor, Personal de Control Escolar, Alumno | El profesor captura calificaciones y asistencia y cierra actas de sus grupos. Control Escolar oficializa. El alumno consulta sus resultados y solicita revisión. |

@@ -76,7 +76,7 @@ Usa el nombre del módulo junto con su identificador cuando haya coincidencias o
 | M1 en la ficha | Inicio de sesión | [m1_inicioseción.md](../../../docs/modulos/m1_inicioseci%C3%B3n.md) |
 | M2 | Inscripciones | [modulo-inscripciones.md](../../../modulos/modulo-inscripciones.md) |
 | M3 | Profesores | [m3_profesores.md](../../../docs/modulos/m3_profesores.md) |
-| M4 | Asignaturas | [m4_asignaturas.md](../../../modulos/m4_asignaturas.md) |
+| M4 | Asignaturas | [m4_asignaturas.md](../../../docs/modulos/m4_asignaturas.md) |
 | M5 | Calendario de exámenes | [m5_calendarioExs.md](../../../modulos/m5_calendarioExs.md) |
 | M8 en la ficha | Aulas y grupos | [m8_Aulas.md](../../../modulos/m8_Aulas.md) |
 | M6 en diagramas, M8 en la ruta histórica | Registro de calificaciones | [m8_calificaciones.md](../../../modulos/m8_calificaciones.md) |

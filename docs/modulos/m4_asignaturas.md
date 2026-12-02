@@ -677,7 +677,7 @@ El estado de una materia **respecto al alumno** se obtiene de Inscripciones y Ca
 | Calendario de exámenes | ReferenciaAsignatura | Identificador de UA. | M4 → Calendario | M4 propone entero y Calendario usa UUID: acordar tipo antes de integrar. |
 | Periodos escolares | PeriodoEscolar | Fechas de un ciclo. | M10 → M4 | No confundir con PeriodoCurricular. |
 
-Los identificadores de M4 en este documento son tipos **propuestos**. La discrepancia `idAsignatura` entero/UUID queda abierta para resolución entre equipos. El diagrama general de clases del proyecto ya contiene entidades curriculares; la incorporación de esta vista de detalle requiere acuerdo sobre tipos y multiplicidades antes de editar el modelo compartido.
+Los identificadores de M4 en este documento son tipos **propuestos**. La discrepancia `idAsignatura` entero/UUID queda abierta para resolución entre equipos. El diagrama general de clases conserva el alias `Materia` junto al nombre `Asignatura` e incorpora `PlanEstudios` y `AsignaturaPlan`. Los tipos y multiplicidades definitivos requieren acuerdo entre equipos.
 
 # Referencias y pendientes institucionales
 
