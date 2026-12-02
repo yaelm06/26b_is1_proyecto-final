@@ -30,7 +30,7 @@ class Asignatura {
 }
 class AsignaturaPlan {
  +idAsignaturaPlan : Entero
- +periodoCurricular : Entero
+ +numeroPeriodo : Entero
  +horasTeoricas : Entero
  +horasPracticas : Entero
  +/totalHoras : Entero

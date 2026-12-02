@@ -56,7 +56,7 @@ Cada asignatura posee información que permite identificarla, conocer su carga a
 | **Horas prácticas** | Número entero | Horas destinadas a actividades prácticas. | Deben ser iguales o mayores que cero. |
 | **Total de horas** | Número entero | Carga horaria total de la unidad de aprendizaje. | Debe ser consistente con las horas teóricas y prácticas registradas. |
 | **Créditos** | Número entero | Valor académico asignado a la unidad de aprendizaje. | Debe corresponder al valor definido en el plan de estudios. |
-| **Carácter** | Dominio CarácterAsignatura | Clasificación de la asignatura. **Ejemplo:** Obligatoria u optativa. | Debe pertenecer a los valores definidos por el plan. |
+| **Carácter** | Enumeración CaracterAsignatura | Clasificación de la asignatura. **Ejemplo:** Obligatoria u optativa. | Debe pertenecer a los valores definidos por el plan. |
 | **Tipo** | Referencia a TipoUnidadAprendizaje | Forma académica de la unidad de aprendizaje. **Ejemplo:** Curso, taller o curso-taller. | Debe corresponder a un tipo válido. |
 | **Periodo curricular** | Referencia a PeriodoCurricular | Periodo del plan en el que se ubica la asignatura. **Ejemplo:** Séptimo u Octavo. | Debe corresponder a la estructura del plan de estudios. |
 | **Área curricular** | Referencia a AreaCurricular | Área académica o disciplinaria a la que pertenece la asignatura. **Ejemplo:** Ciencias Sociales y Humanidades. | Debe estar definida dentro del programa educativo. |
@@ -65,7 +65,7 @@ Cada asignatura posee información que permite identificarla, conocer su carga a
 | **U.A. consecuente** | Referencia a asignatura | Unidad de aprendizaje relacionada como continuación dentro de la seriación. | Puede no existir. |
 | **Formación común** | Relación entre planes | Indica si la unidad de aprendizaje es compartida con otros programas educativos. | Puede no aplicar. |
 | **Espacio académico** | Relación / catálogo | Espacio académico en el que la unidad de aprendizaje puede impartirse. | Una asignatura puede estar disponible en más de un espacio académico. |
-| **Estado** | Estado | Indica si la asignatura se encuentra activa o inactiva dentro del catálogo. | Una asignatura inactiva conserva su información histórica. |
+| **Estado** | Enumeración EstadoAsignatura | Indica si la asignatura se encuentra activa o inactiva dentro del catálogo. | Una asignatura inactiva conserva su información histórica. |
 
 > **Nota:** Grupo, aula, horario, docente asignado y modalidad de impartición corresponden a la oferta de una asignatura en un periodo determinado y no a la definición base de la materia. **Por esta razón, estos datos no se contemplan dentro de la definición principal de una asignatura en este módulo.**
 
@@ -105,6 +105,19 @@ El módulo contempla:
 | **RF12** | El sistema deberá permitir al coordinador gestionar la organización de las asignaturas dentro del plan de estudios y mapa curricular. |
 | **RF13** | El sistema deberá permitir al coordinador registrar el archivo o enlace institucional correspondiente al temario o programa de estudios de una asignatura. |
 
+# Reglas de negocio y validaciones
+
+| Regla | Aplicación y excepción |
+|---|---|
+| RN01 | La clave institucional de `Asignatura` es única; UC07 rechaza duplicados. |
+| RN02 | La pareja (`idPlan`, `idAsignatura`) es única en `AsignaturaPlan`. Cambiar su posición no modifica otros planes. |
+| RN03 | Horas teóricas y prácticas son enteros no negativos; `totalHoras` se calcula como su suma. Créditos deben coincidir con el plan aprobado; no se infieren de las horas. |
+| RN04 | Una seriación une dos asignaturas del mismo plan; se prohíben autorreferencias, duplicados y ciclos. |
+| RN05 | Desactivar una asignatura impide nuevas incorporaciones según la política del plan, pero conserva calificaciones, inscripciones y referencias históricas. |
+| RN06 | El avance usa acreditaciones oficiales de Calificaciones y asignaturas del plan del alumno. Las sugerencias excluyen asignaturas acreditadas o inscritas y respetan prerrequisitos; requieren datos actualizados. |
+| RN07 | La edición de plan, catálogos y temario exige autorización del coordinador para el programa de su competencia y auditoría de cambios. |
+| RN08 | Si falta un temario vigente, UC06 informa la indisponibilidad; no presenta una referencia rota como documento válido. |
+
 # Actores
 
 | Actor | ¿Qué representa? | Funciones dentro del módulo |
@@ -112,6 +125,29 @@ El módulo contempla:
 | **Alumno** | Estudiante inscrito en un programa educativo. | Consulta el mapa curricular, su avance curricular, asignaturas sugeridas, información académica de las materias y temarios. |
 | **Profesor** | Personal académico encargado de impartir una o más asignaturas. | Consulta la información académica y el temario o programa de las asignaturas. |
 | **Coordinador académico** | Responsable académico de supervisar y mantener la estructura curricular del programa educativo. | Registra y modifica asignaturas, administra su estado, define datos académicos y seriación, organiza el plan de estudios y registra temarios o enlaces institucionales. |
+
+# Roles y permisos
+
+**Leyenda:** ✅ Permitido dentro del alcance del rol; ⚠️ condicionado a identidad y ámbito autorizado; ❌ denegado. Las operaciones sin asignación explícita se deniegan.
+
+| Caso de uso | Alumno | Profesor | Coordinador académico | No autenticado |
+|---|---|---|---|---|
+| UC01 Consultar mapa curricular | ⚠️ Propio | ❌ | ❌ | ❌ |
+| UC02 Consultar avance curricular | ⚠️ Propio | ❌ | ❌ | ❌ |
+| UC03 Consultar asignaturas sugeridas | ⚠️ Propio | ❌ | ❌ | ❌ |
+| UC04 Consultar información de asignatura | ✅ Consulta | ✅ Consulta | ❌ | ❌ |
+| UC05 Buscar y filtrar asignaturas | ✅ Consulta | ❌ | ❌ | ❌ |
+| UC06 Consultar temario de asignatura | ✅ Consulta | ✅ Consulta | ❌ | ❌ |
+| UC07 Registrar asignatura | ❌ | ❌ | ⚠️ Programa asignado | ❌ |
+| UC08 Modificar asignatura | ❌ | ❌ | ⚠️ Programa asignado | ❌ |
+| UC09 Activar o desactivar asignatura | ❌ | ❌ | ⚠️ Programa asignado | ❌ |
+| UC10 Definir datos académicos | ❌ | ❌ | ⚠️ Programa asignado | ❌ |
+| UC11 Definir seriación | ❌ | ❌ | ⚠️ Programa asignado | ❌ |
+| UC12 Gestionar plan de estudios y mapa curricular | ❌ | ❌ | ⚠️ Programa asignado | ❌ |
+| UC13 Registrar temario de asignatura | ❌ | ❌ | ⚠️ Programa asignado | ❌ |
+
+
+El alumno consulta únicamente su trayectoria. El profesor solo consulta la información académica y los temarios habilitados; no obtiene trayectorias individuales. El coordinador administra únicamente los programas y planes asignados. El backend valida sesión, rol y ámbito en cada solicitud, con permisos específicos para integraciones externas. Ocultar controles en la interfaz no concede ni sustituye autorización.
 
 # Diagrama de contexto
 
@@ -129,6 +165,26 @@ Representa las funciones principales del módulo y los actores que interactúan 
 
 ![Diagrama de casos de uso del Módulo 4: Asignaturas/Materias](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dcu.png)
 
+
+# Trazabilidad de casos de uso
+
+La sesión autenticada y el acceso desde el menú Asignaturas son precondiciones comunes. Los enlaces de cada vista aparecen en las secciones de diagramas.
+
+| RF | UC | Actor | Resultado o excepción principal | Diagramas |
+|---|---|---|---|---|
+| RF01 | UC01 Consultar mapa curricular | Alumno | Sin resultados: lista vacía informada | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu01.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu01.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu01.wsd) |
+| RF02 | UC02 Consultar avance curricular | Alumno | Sin datos: mensaje y sin cálculo | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu02.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu02.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu02.wsd) |
+| RF03 | UC03 Consultar asignaturas sugeridas | Alumno | Sin datos: mensaje y sin cálculo | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu03.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu03.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu03.wsd) |
+| RF04 | UC04 Consultar información de asignatura | Alumno y Profesor | Sin resultados: lista vacía informada | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu04.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu04.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu04.wsd) |
+| RF05 | UC05 Buscar y filtrar asignaturas | Alumno | Sin resultados: lista vacía informada | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu05.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu05.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu05.wsd) |
+| RF06 | UC06 Consultar temario de asignatura | Alumno y Profesor | Sin resultados: lista vacía informada | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu06.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu06.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu06.wsd) |
+| RF07 | UC07 Registrar asignatura | Coordinador académico | Datos inválidos: rechazo sin persistir | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu07.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu07.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu07.wsd) |
+| RF08 | UC08 Modificar asignatura | Coordinador académico | Datos inválidos: rechazo sin persistir | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu08.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu08.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu08.wsd) |
+| RF09 | UC09 Activar o desactivar asignatura | Coordinador académico | Datos inválidos: rechazo sin persistir | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu09.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu09.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu09.wsd) |
+| RF10 | UC10 Definir datos académicos | Coordinador académico | Datos inválidos: rechazo sin persistir | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu10.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu10.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu10.wsd) |
+| RF11 | UC11 Definir seriación | Coordinador académico | Datos inválidos: rechazo sin persistir | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu11.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu11.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu11.wsd) |
+| RF12 | UC12 Gestionar plan de estudios y mapa curricular | Coordinador académico | Datos inválidos: rechazo sin persistir | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu12.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu12.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu12.wsd) |
+| RF13 | UC13 Registrar temario de asignatura | Coordinador académico | Datos inválidos: rechazo sin persistir | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu13.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu13.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu13.wsd) |
 
 # Diagrama de componentes
 
@@ -278,7 +334,7 @@ El alumno o docente consulta el archivo o enlace institucional del temario asoci
 
 ![Diagrama de actividades - UC06: Consultar temario de asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu06.png)
 
-## Coordinador académico 
+## Coordinador académico
 
 ### UC07: Registrar asignatura
 
@@ -434,97 +490,6 @@ El ciclo de vida persistente distingue los eventos de registro, desactivación y
 
 ![Clases de M4 con atributos, relaciones y multiplicidades del catálogo y del plan](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dcl.png)
 
-# Glosario y Abreviaturas
-
-| Término | Definición |
-|---|---|
-| **Asignatura / Materia / U.A.** | Unidad de aprendizaje que forma parte del plan de estudios de un programa educativo. |
-| **Programa educativo** | Carrera o programa académico al que pertenece un plan de estudios. |
-| **Plan de estudios** | Estructura académica que define y organiza las unidades de aprendizaje de un programa educativo. |
-| **Mapa curricular** | Representación de las asignaturas que integran un plan de estudios y su organización por periodos. |
-| **Seriación** | Relación académica que establece una secuencia entre determinadas unidades de aprendizaje. |
-| **Carga académica** | Conjunto de horas y créditos asociados a una unidad de aprendizaje. |
-| **Carácter** | Clasificación de una asignatura, por ejemplo obligatoria u optativa. |
-| **Tipo** | Forma académica de una unidad de aprendizaje, por ejemplo curso, taller o curso-taller. |
-| **Área curricular** | Área académica o disciplinaria a la que pertenece una asignatura. |
-| **Núcleo de formación** | Clasificación de una unidad de aprendizaje dentro de los núcleos básico, sustantivo o integral. |
-| **Periodo curricular** | Posición dentro del plan de estudios, por ejemplo séptimo. Es diferente del periodo escolar, que identifica un ciclo de impartición. |
-| **Temario / Programa de estudios** | Documento institucional que contiene la identificación, objetivos, contenidos y organización de una unidad de aprendizaje. |
-| **Avance curricular** | Progreso del alumno dentro de su plan de estudios de acuerdo con el estado de sus asignaturas. |
-| **Asignatura sugerida** | Materia que puede recomendarse al alumno para un periodo posterior de acuerdo con su situación académica y el plan de estudios. |
-| **RF** | Requerimiento funcional. |
-| **RNF** | Requerimiento no funcional. |
-| **UC** | Caso de uso (*Use Case*). |
-| **UML** | Lenguaje Unificado de Modelado (*Unified Modeling Language*). |
-
-# Requerimientos No funcionales
-
-| ID | Categoría | Requerimiento |
-|---|---|---|
-| **RNF01** | Usabilidad | La información de las asignaturas y del mapa curricular deberá presentarse de forma clara y comprensible para los usuarios. |
-| **RNF02** | Rendimiento | Las consultas, búsquedas y filtros de asignaturas deberán responder en un tiempo adecuado bajo condiciones normales de uso. |
-| **RNF03** | Seguridad | El sistema deberá restringir las funciones de modificación del catálogo y del plan de estudios a usuarios autorizados. |
-| **RNF04** | Integridad | El sistema deberá conservar la consistencia de la información académica al modificar asignaturas, seriaciones o el plan de estudios. |
-| **RNF05** | Disponibilidad | La información de las asignaturas deberá estar disponible para consulta durante los periodos en que los usuarios requieran acceder al sistema. |
-| **RNF06** | Mantenibilidad | La estructura del módulo deberá permitir actualizar asignaturas, planes de estudio y temarios sin afectar innecesariamente otros módulos. |
-
-
-# Reglas de negocio y validaciones
-
-| Regla | Aplicación y excepción |
-|---|---|
-| RN01 | La clave institucional de `Asignatura` es única; UC07 rechaza duplicados. |
-| RN02 | La pareja (`idPlan`, `idAsignatura`) es única en `AsignaturaPlan`. Cambiar su posición no modifica otros planes. |
-| RN03 | Horas teóricas y prácticas son enteros no negativos; `totalHoras` se calcula como su suma. Créditos deben coincidir con el plan aprobado; no se infieren de las horas. |
-| RN04 | Una seriación une dos asignaturas del mismo plan; se prohíben autorreferencias, duplicados y ciclos. |
-| RN05 | Desactivar una asignatura impide nuevas incorporaciones según la política del plan, pero conserva calificaciones, inscripciones y referencias históricas. |
-| RN06 | El avance usa acreditaciones oficiales de Calificaciones y asignaturas del plan del alumno. Las sugerencias excluyen asignaturas acreditadas o inscritas y respetan prerrequisitos; requieren datos actualizados. |
-| RN07 | La edición de plan, catálogos y temario exige autorización del coordinador para el programa de su competencia y auditoría de cambios. |
-| RN08 | Si falta un temario vigente, UC06 informa la indisponibilidad; no presenta una referencia rota como documento válido. |
-
-# Trazabilidad de casos de uso
-
-La sesión autenticada y el acceso desde el menú Asignaturas son precondiciones comunes. Los enlaces de cada vista aparecen en las secciones de diagramas.
-
-| RF | UC | Actor | Resultado o excepción principal | Diagramas |
-|---|---|---|---|---|
-| RF01 | UC01 Consultar mapa curricular | Alumno | Sin resultados: lista vacía informada | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu01.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu01.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu01.wsd) |
-| RF02 | UC02 Consultar avance curricular | Alumno | Sin datos: mensaje y sin cálculo | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu02.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu02.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu02.wsd) |
-| RF03 | UC03 Consultar asignaturas sugeridas | Alumno | Sin datos: mensaje y sin cálculo | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu03.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu03.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu03.wsd) |
-| RF04 | UC04 Consultar información de asignatura | Alumno y Profesor | Sin resultados: lista vacía informada | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu04.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu04.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu04.wsd) |
-| RF05 | UC05 Buscar y filtrar asignaturas | Alumno | Sin resultados: lista vacía informada | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu05.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu05.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu05.wsd) |
-| RF06 | UC06 Consultar temario de asignatura | Alumno y Profesor | Sin resultados: lista vacía informada | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu06.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu06.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu06.wsd) |
-| RF07 | UC07 Registrar asignatura | Coordinador académico | Datos inválidos: rechazo sin persistir | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu07.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu07.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu07.wsd) |
-| RF08 | UC08 Modificar asignatura | Coordinador académico | Datos inválidos: rechazo sin persistir | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu08.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu08.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu08.wsd) |
-| RF09 | UC09 Activar o desactivar asignatura | Coordinador académico | Datos inválidos: rechazo sin persistir | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu09.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu09.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu09.wsd) |
-| RF10 | UC10 Definir datos académicos | Coordinador académico | Datos inválidos: rechazo sin persistir | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu10.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu10.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu10.wsd) |
-| RF11 | UC11 Definir seriación | Coordinador académico | Datos inválidos: rechazo sin persistir | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu11.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu11.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu11.wsd) |
-| RF12 | UC12 Gestionar plan de estudios y mapa curricular | Coordinador académico | Datos inválidos: rechazo sin persistir | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu12.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu12.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu12.wsd) |
-| RF13 | UC13 Registrar temario de asignatura | Coordinador académico | Datos inválidos: rechazo sin persistir | [Actividad](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu13.wsd), [Secuencia](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu13.wsd), [Componentes](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu13.wsd) |
-
-# Roles y permisos
-
-**Leyenda:** ✅ Permitido dentro del alcance del rol; ⚠️ condicionado a identidad y ámbito autorizado; ❌ denegado. Las operaciones sin asignación explícita se deniegan.
-
-| Caso de uso | Alumno | Profesor | Coordinador académico | No autenticado |
-|---|---|---|---|---|
-| UC01 Consultar mapa curricular | ⚠️ Propio | ❌ | ❌ | ❌ |
-| UC02 Consultar avance curricular | ⚠️ Propio | ❌ | ❌ | ❌ |
-| UC03 Consultar asignaturas sugeridas | ⚠️ Propio | ❌ | ❌ | ❌ |
-| UC04 Consultar información de asignatura | ✅ Consulta | ✅ Consulta | ❌ | ❌ |
-| UC05 Buscar y filtrar asignaturas | ✅ Consulta | ❌ | ❌ | ❌ |
-| UC06 Consultar temario de asignatura | ✅ Consulta | ✅ Consulta | ❌ | ❌ |
-| UC07 Registrar asignatura | ❌ | ❌ | ⚠️ Programa asignado | ❌ |
-| UC08 Modificar asignatura | ❌ | ❌ | ⚠️ Programa asignado | ❌ |
-| UC09 Activar o desactivar asignatura | ❌ | ❌ | ⚠️ Programa asignado | ❌ |
-| UC10 Definir datos académicos | ❌ | ❌ | ⚠️ Programa asignado | ❌ |
-| UC11 Definir seriación | ❌ | ❌ | ⚠️ Programa asignado | ❌ |
-| UC12 Gestionar plan de estudios y mapa curricular | ❌ | ❌ | ⚠️ Programa asignado | ❌ |
-| UC13 Registrar temario de asignatura | ❌ | ❌ | ⚠️ Programa asignado | ❌ |
-
-
-El alumno consulta únicamente su trayectoria. El profesor solo consulta la información académica y los temarios habilitados; no obtiene trayectorias individuales. El coordinador administra únicamente los programas y planes asignados. El backend valida sesión, rol y ámbito en cada solicitud, con permisos específicos para integraciones externas. Ocultar controles en la interfaz no concede ni sustituye autorización.
-
 # Modelo de clases y relaciones
 
 El diagrama principal distingue `Asignatura`, que identifica la unidad institucional, de `AsignaturaPlan`, que describe su participación en un plan. El mapa curricular es una vista derivada del plan, los periodos y la seriación.
@@ -637,6 +602,14 @@ Un **catálogo administrable** contiene registros cuya vigencia depende de fuent
 | ACT | Activa | Habilitada para nuevas asociaciones. | Registro válido. | Propuesto |
 | INA | Inactiva | Se conserva históricamente sin nuevas asociaciones. | Desactivación autorizada. | Propuesto |
 
+**Estado del plan de estudios.** Dominio interno propuesto para controlar borradores, versiones aplicables y cierres históricos. Su adopción y transiciones requieren acuerdo de Coordinación; no se presenta como estado institucional ya confirmado.
+
+| Código interno | Valor | Definición | Condición | Estado |
+|---|---|---|---|---|
+| BOR | Borrador | Versión en preparación. | No utilizable para trayectoria oficial. | Propuesto |
+| VIG | Vigente | Versión aplicable según fecha y cohorte. | Aprobación registrada. | Propuesto |
+| CER | Cerrado | Versión retenida históricamente. | Sin nuevas incorporaciones. | Propuesto |
+
 **Tipo de recurso del temario.** Describe cómo se almacena o referencia el programa de estudios, sin cambiar su contenido académico.
 
 | Código interno | Valor | Definición | Condición | Estado |
@@ -678,6 +651,41 @@ El estado de una materia **respecto al alumno** se obtiene de Inscripciones y Ca
 | Periodos escolares | PeriodoEscolar | Fechas de un ciclo. | M10 → M4 | No confundir con PeriodoCurricular. |
 
 Los identificadores de M4 en este documento son tipos **propuestos**. La discrepancia `idAsignatura` entero/UUID queda abierta para resolución entre equipos. El diagrama general de clases conserva el alias `Materia` junto al nombre `Asignatura` e incorpora `PlanEstudios` y `AsignaturaPlan`. Los tipos y multiplicidades definitivos requieren acuerdo entre equipos.
+
+# Glosario y Abreviaturas
+
+| Término | Definición |
+|---|---|
+| **Asignatura / Materia / U.A.** | Unidad de aprendizaje que forma parte del plan de estudios de un programa educativo. |
+| **Programa educativo** | Carrera o programa académico al que pertenece un plan de estudios. |
+| **Plan de estudios** | Estructura académica que define y organiza las unidades de aprendizaje de un programa educativo. |
+| **Mapa curricular** | Representación de las asignaturas que integran un plan de estudios y su organización por periodos. |
+| **Seriación** | Relación académica que establece una secuencia entre determinadas unidades de aprendizaje. |
+| **Carga académica** | Conjunto de horas y créditos asociados a una unidad de aprendizaje. |
+| **Carácter** | Clasificación de una asignatura, por ejemplo obligatoria u optativa. |
+| **Tipo** | Forma académica de una unidad de aprendizaje, por ejemplo curso, taller o curso-taller. |
+| **Área curricular** | Área académica o disciplinaria a la que pertenece una asignatura. |
+| **Núcleo de formación** | Clasificación de una unidad de aprendizaje dentro de los núcleos básico, sustantivo o integral. |
+| **Periodo curricular** | Posición dentro del plan de estudios, por ejemplo séptimo. Es diferente del periodo escolar, que identifica un ciclo de impartición. |
+| **Temario / Programa de estudios** | Documento institucional que contiene la identificación, objetivos, contenidos y organización de una unidad de aprendizaje. |
+| **Avance curricular** | Progreso del alumno dentro de su plan de estudios de acuerdo con el estado de sus asignaturas. |
+| **Asignatura sugerida** | Materia que puede recomendarse al alumno para un periodo posterior de acuerdo con su situación académica y el plan de estudios. |
+| **RF** | Requerimiento funcional. |
+| **RNF** | Requerimiento no funcional. |
+| **UC** | Caso de uso (*Use Case*). |
+| **UML** | Lenguaje Unificado de Modelado (*Unified Modeling Language*). |
+
+# Requerimientos No funcionales
+
+| ID | Categoría | Requerimiento |
+|---|---|---|
+| **RNF01** | Usabilidad | La información de las asignaturas y del mapa curricular deberá presentarse de forma clara y comprensible para los usuarios. |
+| **RNF02** | Rendimiento | Las consultas, búsquedas y filtros de asignaturas deberán responder en un tiempo adecuado bajo condiciones normales de uso. |
+| **RNF03** | Seguridad | El sistema deberá restringir las funciones de modificación del catálogo y del plan de estudios a usuarios autorizados. |
+| **RNF04** | Integridad | El sistema deberá conservar la consistencia de la información académica al modificar asignaturas, seriaciones o el plan de estudios. |
+| **RNF05** | Disponibilidad | La información de las asignaturas deberá estar disponible para consulta durante los periodos en que los usuarios requieran acceder al sistema. |
+| **RNF06** | Mantenibilidad | La estructura del módulo deberá permitir actualizar asignaturas, planes de estudio y temarios sin afectar innecesariamente otros módulos. |
+
 
 # Referencias y pendientes institucionales
 

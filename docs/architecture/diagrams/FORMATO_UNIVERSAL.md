@@ -275,4 +275,3 @@ Consulta el [índice de diagramas](README.md). El fork contiene fichas en `docs/
 - [Plantilla actual de módulo](https://github.com/wichis/26b_is1_proyecto-final/blob/develop/modulos/m0-NOMBRE_MODULO.template.md).
 - [Módulo Profesores en develop](https://github.com/wichis/26b_is1_proyecto-final/blob/develop/modulos/m3_profesores.md).
 - [README actual de diagramas](https://github.com/wichis/26b_is1_proyecto-final/blob/develop/docs/architecture/diagrams/README.md).
-
