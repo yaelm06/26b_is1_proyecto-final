@@ -1,0 +1,20 @@
+@startuml
+title UC09 · Activar o desactivar asignatura
+skinparam defaultFontName Arial
+skinparam backgroundColor white
+skinparam componentBackgroundColor #EAF2FB
+skinparam componentBorderColor #2F5D8A
+skinparam ArrowColor #2F5D8A
+skinparam roundcorner 12
+actor "Coordinador" as Actor
+component "Interfaz web" as UI
+component "API REST M4" as API
+component "Servicio de asignaturas" as S
+component "Repositorio académico" as Repo
+database "Datos académicos" as DB
+Actor --> UI
+UI --> API
+API --> S
+S --> Repo
+Repo --> DB
+@enduml

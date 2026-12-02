@@ -128,6 +128,88 @@ El diagrama representa la organización de los componentes del módulo de Asigna
 
 ![Diagrama de componentes - Módulo 4: Asignaturas/Materias](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco.png)
 
+## Componentes por caso de uso
+
+Cada vista muestra los mismos componentes de M4 que intervienen en la operación; los módulos externos solo se consultan cuando son necesarios.
+
+### UC01: Consultar mapa curricular
+
+**Fuente PlantUML:** [n1-m4-asignaturas-dco-cu01.wsd](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu01.wsd)
+
+![Componentes: Consultar mapa curricular](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu01.png)
+
+### UC02: Consultar avance curricular
+
+**Fuente PlantUML:** [n1-m4-asignaturas-dco-cu02.wsd](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu02.wsd)
+
+![Componentes: Consultar avance curricular](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu02.png)
+
+### UC03: Consultar asignaturas sugeridas
+
+**Fuente PlantUML:** [n1-m4-asignaturas-dco-cu03.wsd](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu03.wsd)
+
+![Componentes: Consultar asignaturas sugeridas](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu03.png)
+
+### UC04: Consultar información de asignatura
+
+**Fuente PlantUML:** [n1-m4-asignaturas-dco-cu04.wsd](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu04.wsd)
+
+![Componentes: Consultar información de asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu04.png)
+
+### UC05: Buscar y filtrar asignaturas
+
+**Fuente PlantUML:** [n1-m4-asignaturas-dco-cu05.wsd](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu05.wsd)
+
+![Componentes: Buscar y filtrar asignaturas](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu05.png)
+
+### UC06: Consultar temario de asignatura
+
+**Fuente PlantUML:** [n1-m4-asignaturas-dco-cu06.wsd](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu06.wsd)
+
+![Componentes: Consultar temario de asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu06.png)
+
+### UC07: Registrar asignatura
+
+**Fuente PlantUML:** [n1-m4-asignaturas-dco-cu07.wsd](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu07.wsd)
+
+![Componentes: Registrar asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu07.png)
+
+### UC08: Modificar asignatura
+
+**Fuente PlantUML:** [n1-m4-asignaturas-dco-cu08.wsd](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu08.wsd)
+
+![Componentes: Modificar asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu08.png)
+
+### UC09: Activar o desactivar asignatura
+
+**Fuente PlantUML:** [n1-m4-asignaturas-dco-cu09.wsd](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu09.wsd)
+
+![Componentes: Activar o desactivar asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu09.png)
+
+### UC10: Definir datos académicos
+
+**Fuente PlantUML:** [n1-m4-asignaturas-dco-cu10.wsd](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu10.wsd)
+
+![Componentes: Definir datos académicos](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu10.png)
+
+### UC11: Definir seriación
+
+**Fuente PlantUML:** [n1-m4-asignaturas-dco-cu11.wsd](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu11.wsd)
+
+![Componentes: Definir seriación](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu11.png)
+
+### UC12: Gestionar plan de estudios y mapa curricular
+
+**Fuente PlantUML:** [n1-m4-asignaturas-dco-cu12.wsd](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu12.wsd)
+
+![Componentes: Gestionar plan de estudios y mapa curricular](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu12.png)
+
+### UC13: Registrar temario de asignatura
+
+**Fuente PlantUML:** [n1-m4-asignaturas-dco-cu13.wsd](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu13.wsd)
+
+![Componentes: Registrar temario de asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu13.png)
+
 # Diagrama de actividades
 
 Representa el flujo de acciones y decisiones de cada funcionalidad. Se muestra un diagrama por cada caso de uso.
