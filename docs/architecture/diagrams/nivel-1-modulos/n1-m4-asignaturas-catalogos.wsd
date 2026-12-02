@@ -1,0 +1,53 @@
+@startuml
+title M4 · Dominios y catálogos curriculares
+skinparam defaultFontName Arial
+skinparam backgroundColor white
+skinparam classBackgroundColor #EAF2FB
+skinparam classBorderColor #2F5D8A
+skinparam ArrowColor #2F5D8A
+skinparam roundcorner 12
+class PlanEstudios
+class AsignaturaPlan
+class Asignatura
+class Temario
+class AreaCurricular {
+ +idArea : Entero
+ +nombre : Texto
+}
+class TipoUnidadAprendizaje {
+ +idTipo : Entero
+ +nombre : Texto
+}
+class NucleoFormacion {
+ +idNucleo : Entero
+ +nombre : Texto
+}
+class PeriodoCurricular {
+ +numero : Entero
+}
+enum CaracterAsignatura {
+ Obligatoria
+ Optativa
+}
+enum EstadoAsignatura {
+ Activa
+ Inactiva
+}
+enum TipoRecursoTemario {
+ Archivo
+ Enlace
+}
+PlanEstudios "1" -- "1..*" AreaCurricular
+PlanEstudios "1" -- "1..*" PeriodoCurricular
+AsignaturaPlan "0..*" --> "1" AreaCurricular
+AsignaturaPlan "0..*" --> "1" TipoUnidadAprendizaje
+AsignaturaPlan "0..*" --> "1" NucleoFormacion
+AsignaturaPlan "0..*" --> "1" PeriodoCurricular
+AsignaturaPlan ..> CaracterAsignatura
+Asignatura ..> EstadoAsignatura
+Temario ..> TipoRecursoTemario
+note right of AreaCurricular
+Valores administrables por plan;
+verificación institucional pendiente.
+end note
+@enduml
