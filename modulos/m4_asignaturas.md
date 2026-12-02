@@ -103,6 +103,14 @@ El módulo contempla:
 | **Docente** | Personal académico encargado de impartir una o más asignaturas. | Consulta la información académica y el temario o programa de las asignaturas. |
 | **Coordinador de la carrera** | Responsable académico de supervisar y mantener la estructura curricular del programa educativo. | Registra y modifica asignaturas, administra su estado, define datos académicos y seriación, organiza el plan de estudios y registra temarios o enlaces institucionales. |
 
+# Diagrama de contexto
+
+Vista de los actores y módulos externos con los que intercambia datos M4.
+
+[Código fuente PlantUML](../docs/architecture/diagrams/e4_m4_asignaturas_contexto_nivel1.uml)
+
+![Contexto de M4](../docs/architecture/diagrams/e4_m4_asignaturas_contexto_nivel1.png)
+
 # Diagrama de casos de uso
 
 Representa las funciones principales del módulo y los actores que interactúan con ellas.
@@ -116,7 +124,7 @@ Representa las funciones principales del módulo y los actores que interactúan 
 
 El diagrama representa la organización de los componentes del módulo de Asignaturas/Materias, sus responsabilidades y las relaciones entre ellos. Incluye las funciones de consulta académica, administración de asignaturas, gestión curricular y gestión de temarios.
 
-**Código fuente:** [Diagrama de componentes del Módulo 4](../docs/architecture/diagrams/e4_m4_diagrama_componentes.uml)
+**Código fuente:** [Diagrama de componentes del Módulo 4](../docs/architecture/diagrams/e4_m4_diagrama_componentes.puml)
 
 ![Diagrama de componentes - Módulo 4: Asignaturas/Materias](../docs/architecture/diagrams/e4_m4_diagrama_componentes.png)
 
@@ -182,49 +190,6 @@ El alumno o docente consulta el archivo o enlace institucional del temario asoci
 
 ### UC07: Registrar asignatura
 
-**Código fuente:** [Diagrama de actividades UC07](../docs/architecture/diagrams/e4_m4_uc07_diagrama_actividad.uml)
-
-![Diagrama de actividades - UC07: Registrar asignatura](../docs/architecture/diagrams/e4_m4_uc07_diagrama_actividad.png)
-
-### UC08: Modificar asignatura
-
-**Código fuente:** [Diagrama de actividades UC08](../docs/architecture/diagrams/e4_m4_uc08_diagrama_actividad.uml)
-
-![Diagrama de actividades - UC08: Modificar asignatura](../docs/architecture/diagrams/e4_m4_uc08_diagrama_actividad.png)
-
-### UC09: Activar o desactivar asignatura
-
-**Código fuente:** [Diagrama de actividades UC09](../docs/architecture/diagrams/e4_m4_uc09_diagrama_actividad.uml)
-
-![Diagrama de actividades - UC09: Activar o desactivar asignatura](../docs/architecture/diagrams/e4_m4_uc09_diagrama_actividad.png)
-
-### UC10: Definir datos académicos
-
-**Código fuente:** [Diagrama de actividades UC10](../docs/architecture/diagrams/e4_m4_uc10_diagrama_actividad.uml)
-
-![Diagrama de actividades - UC10: Definir datos académicos](../docs/architecture/diagrams/e4_m4_uc10_diagrama_actividad.png)
-
-### UC11: Definir seriación
-
-**Código fuente:** [Diagrama de actividades UC11](../docs/architecture/diagrams/e4_m4_uc11_diagrama_actividad.uml)
-
-![Diagrama de actividades - UC11: Definir seriación](../docs/architecture/diagrams/e4_m4_uc11_diagrama_actividad.png)
-
-### UC12: Gestionar plan de estudios y mapa curricular
-
-**Código fuente:** [Diagrama de actividades UC12](../docs/architecture/diagrams/e4_m4_uc12_diagrama_actividad.uml)
-
-![Diagrama de actividades - UC12: Gestionar plan de estudios y mapa curricular](../docs/architecture/diagrams/e4_m4_uc12_diagrama_actividad.png)
-
-### UC13: Registrar temario de asignatura
-
-**Código fuente:** [Diagrama de actividades UC13](../docs/architecture/diagrams/e4_m4_uc13_diagrama_actividad.uml)
-
-![Diagrama de actividades - UC13: Registrar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc13_diagrama_actividad.png)
-
-
-### UC07: Registrar asignatura
-
 El coordinador registra una nueva asignatura después de validar los datos requeridos y comprobar que su clave no esté duplicada.
 
 **Código fuente:** [Diagrama de actividades UC07](../docs/architecture/diagrams/e4_m4_uc07_actividad.wsd)
@@ -280,76 +245,94 @@ El coordinador registra el archivo o enlace institucional del temario y lo asoci
 ![Diagrama de actividades - UC13: Registrar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc13_actividad.png)
 # Diagrama de secuencia
 
-Representa el orden de interacción entre los actores y componentes del sistema. Se muestra un diagrama por cada caso de uso.
+Interacciones por caso de uso; la numeración de los archivos heredados se normalizará sin alterar el identificador oficial.
 
-### UC01: Consultar avance curricular
-[Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc01_diagrama_secuencia.uml)
+### UC01: Consultar mapa curricular
 
-![Diagrama de secuencia UC01](../docs/architecture/diagrams/e4_m4_uc01_diagrama_secuencia.png)
+[Código fuente PlantUML](../docs/architecture/diagrams/e4_m4_uc02_diagrama_secuencia.uml)
 
-### UC02: Consultar mapa curricular
-[Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc02_diagrama_secuencia.uml)
+![Secuencia UC01: Consultar mapa curricular](../docs/architecture/diagrams/e4_m4_uc02_diagrama_secuencia.png)
 
-![Diagrama de secuencia UC02](../docs/architecture/diagrams/e4_m4_uc02_diagrama_secuencia.png)
+### UC02: Consultar avance curricular
+
+[Código fuente PlantUML](../docs/architecture/diagrams/e4_m4_uc01_diagrama_secuencia.uml)
+
+![Secuencia UC02: Consultar avance curricular](../docs/architecture/diagrams/e4_m4_uc01_diagrama_secuencia.png)
 
 ### UC03: Consultar asignaturas sugeridas
-[Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc03_diagrama_secuencia.uml)
 
-![Diagrama de secuencia UC03](../docs/architecture/diagrams/e4_m4_uc03_diagrama_secuencia.png)
+[Código fuente PlantUML](../docs/architecture/diagrams/e4_m4_uc03_diagrama_secuencia.uml)
 
-### UC04: Buscar y filtrar asignaturas
-[Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc04_diagrama_secuencia.uml)
+![Secuencia UC03: Consultar asignaturas sugeridas](../docs/architecture/diagrams/e4_m4_uc03_diagrama_secuencia.png)
 
-![Diagrama de secuencia UC04](../docs/architecture/diagrams/e4_m4_uc04_diagrama_secuencia.png)
+### UC04: Consultar información de asignatura
 
-### UC05: Consultar temario de asignatura
-[Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc05_diagrama_secuencia.uml)
+[Código fuente PlantUML](../docs/architecture/diagrams/e4_m4_uc06_diagrama_secuencia.uml)
 
-![Diagrama de secuencia UC05](../docs/architecture/diagrams/e4_m4_uc05_diagrama_secuencia.png)
+![Secuencia UC04: Consultar información de asignatura](../docs/architecture/diagrams/e4_m4_uc06_diagrama_secuencia.png)
 
-### UC06: Consultar información de asignatura
-[Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc06_diagrama_secuencia.uml)
+### UC05: Buscar y filtrar asignaturas
 
-![Diagrama de secuencia UC06](../docs/architecture/diagrams/e4_m4_uc06_diagrama_secuencia.png)
+[Código fuente PlantUML](../docs/architecture/diagrams/e4_m4_uc04_diagrama_secuencia.uml)
 
-### UC07: Definir seriación
-[Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc07_diagrama_secuencia.uml)
+![Secuencia UC05: Buscar y filtrar asignaturas](../docs/architecture/diagrams/e4_m4_uc04_diagrama_secuencia.png)
 
-![Diagrama de secuencia UC07](../docs/architecture/diagrams/e4_m4_uc07_diagrama_secuencia.png)
+### UC06: Consultar temario de asignatura
 
-### UC08: Definir datos académicos
-[Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc08_diagrama_secuencia.uml)
+[Código fuente PlantUML](../docs/architecture/diagrams/e4_m4_uc05_diagrama_secuencia.uml)
 
-![Diagrama de secuencia UC08](../docs/architecture/diagrams/e4_m4_uc08_diagrama_secuencia.png)
+![Secuencia UC06: Consultar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc05_diagrama_secuencia.png)
 
-### UC09: Activar/desactivar asignatura
-[Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc09_diagrama_secuencia.uml)
+### UC07: Registrar asignatura
 
-![Diagrama de secuencia UC09](../docs/architecture/diagrams/e4_m4_uc09_diagrama_secuencia.png)
+[Código fuente PlantUML](../docs/architecture/diagrams/e4_m4_uc11_diagrama_secuencia.uml)
 
-### UC10: Modificar asignaturas
-[Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc10_diagrama_secuencia.uml)
+![Secuencia UC07: Registrar asignatura](../docs/architecture/diagrams/e4_m4_uc11_diagrama_secuencia.png)
 
-![Diagrama de secuencia UC10](../docs/architecture/diagrams/e4_m4_uc10_diagrama_secuencia.png)
+### UC08: Modificar asignatura
 
-### UC11: Registrar asignatura
-[Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc11_diagrama_secuencia.uml)
+[Código fuente PlantUML](../docs/architecture/diagrams/e4_m4_uc10_diagrama_secuencia.uml)
 
-![Diagrama de secuencia UC11](../docs/architecture/diagrams/e4_m4_uc11_diagrama_secuencia.png)
+![Secuencia UC08: Modificar asignatura](../docs/architecture/diagrams/e4_m4_uc10_diagrama_secuencia.png)
 
-### UC12: Registrar temario asignatura
-[Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc12_diagrama_secuencia.uml)
+### UC09: Activar o desactivar asignatura
 
-![Diagrama de secuencia UC12](../docs/architecture/diagrams/e4_m4_uc12_diagrama_secuencia.png)
+[Código fuente PlantUML](../docs/architecture/diagrams/e4_m4_uc09_diagrama_secuencia.uml)
 
-### UC13: Gestionar plan de estudios y mapa curricular
-[Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc13_diagrama_secuencia.uml)
+![Secuencia UC09: Activar o desactivar asignatura](../docs/architecture/diagrams/e4_m4_uc09_diagrama_secuencia.png)
 
-![Diagrama de secuencia UC13](../docs/architecture/diagrams/e4_m4_uc13_diagrama_secuencia.png)
+### UC10: Definir datos académicos
+
+[Código fuente PlantUML](../docs/architecture/diagrams/e4_m4_uc08_diagrama_secuencia.uml)
+
+![Secuencia UC10: Definir datos académicos](../docs/architecture/diagrams/e4_m4_uc08_diagrama_secuencia.png)
+
+### UC11: Definir seriación
+
+[Código fuente PlantUML](../docs/architecture/diagrams/e4_m4_uc07_diagrama_secuencia.uml)
+
+![Secuencia UC11: Definir seriación](../docs/architecture/diagrams/e4_m4_uc07_diagrama_secuencia.png)
+
+### UC12: Gestionar plan de estudios y mapa curricular
+
+[Código fuente PlantUML](../docs/architecture/diagrams/e4_m4_uc13_diagrama_secuencia.uml)
+
+![Secuencia UC12: Gestionar plan de estudios y mapa curricular](../docs/architecture/diagrams/e4_m4_uc13_diagrama_secuencia.png)
+
+### UC13: Registrar temario de asignatura
+
+[Código fuente PlantUML](../docs/architecture/diagrams/e4_m4_uc12_diagrama_secuencia.uml)
+
+![Secuencia UC13: Registrar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc12_diagrama_secuencia.png)
+
 # Diagrama de estados
 
 Representa los cambios de estado de los objetos principales del módulo. Se muestran los diagramas correspondientes a los objetos que poseen un ciclo de vida relevante.
-TODO-Falta informacion para complementar el resto de la informacion.
+El archivo histórico de estado se conserva para revisión de su ciclo de vida.
+
+[Código fuente PlantUML](../docs/architecture/diagrams/m4_diagrama_estados_1.uml)
+
+![Estados de asignatura](../docs/architecture/diagrams/m4_diagrama_estados_1.png)
 
 # Diagrama de clases
 
